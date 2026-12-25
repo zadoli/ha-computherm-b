@@ -45,6 +45,8 @@ Home Assistant integration for Computherm B Series WiFi thermostats. It provides
 
 ## Installation
 
+Requires Home Assistant 2026.11 or newer.
+
 ### HACS Installation
 
 1. Open HACS in your Home Assistant instance

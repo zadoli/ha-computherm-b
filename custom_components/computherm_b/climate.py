@@ -93,7 +93,7 @@ class ComputhermThermostat(CoordinatorEntity, ClimateEntity):
 
     _attr_has_entity_name = True
     _attr_translation_key = DOMAIN
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_icon = "mdi:thermostat"
     _attr_supported_features = SUPPORT_FLAGS
     _attr_target_temperature_step = 0.1
@@ -198,7 +198,7 @@ class ComputhermThermostat(CoordinatorEntity, ClimateEntity):
         return self.coordinator.device_data.get(self.serial_number, {})
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Return the current temperature."""
         # Use current_temperature which is determined from the controlling sensor
         if self.device_data.get(DA.CURRENT_TEMPERATURE) is not None:
@@ -209,7 +209,7 @@ class ComputhermThermostat(CoordinatorEntity, ClimateEntity):
         return None
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         """Return the target temperature."""
         if self.device_data.get(DA.TARGET_TEMPERATURE) is not None:
             return float(self.device_data[DA.TARGET_TEMPERATURE])
